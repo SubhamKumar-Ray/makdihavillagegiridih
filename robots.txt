@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://subhamkumar-ray.github.io/makdihavillagegiridih/sitemap.xml
