@@ -1,5 +1,5 @@
 // Google Sheets Web App URL (Step-by-step instructions niche diye gaye hain)
-const FEEDBACK_SHEET_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const FEEDBACK_SHEET_URL = "https://script.google.com/macros/s/AKfycbxyTzI0WZDg79S3ptJLybxTK9nkkJb4pCcuybIfsjuizRoiJSTNr9Vp98-HFSoOcNAX/exec";
 
 // 1. Mobile Menu Toggle
 const menuBtn = document.getElementById('menuBtn');
