@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makdiha Village | Nekpura Panchayat, Giridih</title>
+  <link rel="icon" type="image/png" href="Gallary/logo.png" />
+
+  <!-- Basic SEO Meta Tags -->
+  <meta name="description" content="Official digital portal of Makdiha Village (मकडीहा), Nekpura Panchayat, Deori Block, Giridih, Jharkhand (815314). Explore temples, village pride, education, photo albums, connectivity, and emergency contacts." />
+  <meta name="keywords" content="Makdiha Village, Makdiha Giridih, मकडीहा, मकडीहा गांव, Nekpura Panchayat, Deori Block, Makdiha 815314, Baba Jagnath Dham Deopahari, Maa Durga Mandir Makdiha, Middle School Makdiha, Bank of India Makdiha, Jharkhand villages" />
+  <meta name="author" content="Subham Kumar Ray" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- WhatsApp / Facebook Preview (Open Graph Tags) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Makdiha Village | Nekpura Panchayat, Giridih (815314)" />
+  <meta property="og:description" content="Explore Makdiha Village (मकडीहा) — Temples, Village Pride, Education, Photo Gallery, and Local Services Directory." />
+  <meta property="og:image" content="Gallary/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Notice Ticker -->
+  <div class="bg-emerald-900 text-amber-300 text-sm py-2 overflow-hidden flex items-center">
+    <span class="bg-amber-500 text-slate-950 font-bold px-3 py-0.5 text-xs uppercase tracking-wider ml-3 rounded shrink-0 z-10">
+      Notice
+    </span>
+    <div class="overflow-hidden w-full ml-3">
+      <p id="noticeTicker" class="animate-marquee font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#home" class="flex items-center space-x-2.5">
+          <img src="Gallary/logo.png" alt="Makdiha Village Logo"
+               class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm border border-emerald-200 shrink-0" />
+          <div>
+            <span class="block font-extrabold text-slate-900 text-lg leading-tight">Makdiha</span>
+            <span class="block text-xs text-emerald-700 font-medium tracking-wide">Nekpura Panchayat, Giridih</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex space-x-5 font-medium text-sm text-slate-600">
+          <a href="#home" class="hover:text-emerald-700 transition">Home</a>
+          <a href="#about" class="hover:text-emerald-700 transition">About</a>
+          <a href="#temples" class="hover:text-emerald-700 transition">Temples</a>
+          <a href="#pride" class="hover:text-emerald-700 transition">Achievers</a>
+          <a href="#education" class="hover:text-emerald-700 transition">Education</a>
+          <a href="#gallery" class="hover:text-emerald-700 transition">Photos</a>
+          <a href="#directory" class="hover:text-emerald-700 transition">Directory</a>
+          <a href="#emergency" class="hover:text-emerald-700 transition">Emergency</a>
+        </nav>
+
+        <div class="hidden lg:block">
+          <a href="#feedback" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
+            <i class="fa-regular fa-comment-dots mr-1.5"></i> Feedback
+          </a>
+        </div>
+
+        <button id="menuBtn" class="lg:hidden text-slate-700 text-2xl focus:outline-none" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Menu (2-Column Grid) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-3 py-3 shadow-xl">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700">
+        <a href="#home" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-house text-emerald-600 w-4"></i> Home
+        </a>
+        <a href="#about" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-circle-info text-emerald-600 w-4"></i> About
+        </a>
+        <a href="#temples" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-om text-amber-600 w-4"></i> Temples
+        </a>
+        <a href="#pride" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-award text-amber-600 w-4"></i> Achievers
+        </a>
+        <a href="#education" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-graduation-cap text-emerald-600 w-4"></i> Education
+        </a>
+        <a href="#connectivity" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-route text-emerald-600 w-4"></i> Nearby
+        </a>
+        <a href="#gallery" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-regular fa-images text-emerald-600 w-4"></i> Photos
+        </a>
+        <a href="#directory" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-store text-emerald-600 w-4"></i> Shops &amp; Help
+        </a>
+        <a href="#panchayat" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="fa-solid fa-landmark text-emerald-600 w-4"></i> Panchayat
+        </a>
+        <a href="#emergency" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 transition">
+          <i class="fa-solid fa-phone-volume w-4"></i> Emergency
+        </a>
+      </div>
+      <a href="#feedback" class="mobile-link mt-2 w-full flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">
+        <i class="fa-regular fa-comment-dots"></i> Give Feedback
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-slate-900 text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+         alt="Makdiha Village" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center md:text-left">
+      <span class="inline-block bg-emerald-600/90 text-white text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5">
+        Digital Gram Portal
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-3xl">
+        Makdiha Village — A <span class="text-emerald-400">Clean, United</span> Community
+      </h1>
+      <p class="mt-5 text-slate-200 text-lg md:text-xl max-w-2xl leading-relaxed">
+        Panchayat: Nekpura | P.O.: Kharagdiha | P.S.: Deori | Dist.: Giridih, Jharkhand — 815314
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+        <a href="#gallery" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center">
+          <i class="fa-solid fa-images mr-2"></i> View Photo Gallery
+        </a>
+        <a href="https://www.google.com/maps/place/Bank+of+India/@24.4510837,86.2004937,198m/data=!3m1!1e3!4m14!1m7!3m6!1s0x39f3e1bb3196c7fb:0xe0659479d61e4a62!2sGenral+Store!8m2!3d24.4510792!4d86.2002249!16s%2Fg%2F11p1qqt1mg!3m5!1s0x39f3e0eb62fbde8b:0xa720b730e9329ab1!8m2!3d24.450842!4d86.200491!16s%2Fg%2F11m5_n6119"
+           target="_blank" rel="noopener noreferrer"
+           class="bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center">
+          <i class="fa-solid fa-map-location-dot mr-2"></i> Open on Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Village Stats -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white rounded-2xl shadow-xl p-6 border border-slate-100 text-center">
+      <div><p class="text-xl md:text-2xl font-extrabold text-emerald-700">387.11 ha</p><p class="text-xs text-slate-500 font-medium mt-1">Geographical Area</p></div>
+      <div><p class="text-xl md:text-2xl font-extrabold text-emerald-700">1,193</p><p class="text-xs text-slate-500 font-medium mt-1">Literate (768 M / 425 F)</p></div>
+      <div><p class="text-xl md:text-2xl font-extrabold text-emerald-700">~47 km</p><p class="text-xs text-slate-500 font-medium mt-1">From Giridih (~1.3 hrs)</p></div>
+      <div><p class="text-xl md:text-2xl font-extrabold text-emerald-700">815314</p><p class="text-xs text-slate-500 font-medium mt-1">PIN Code (Kharagdiha)</p></div>
+    </div>
+  </section>
+
+  <!-- About & Communities -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">About Our Village</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Unity, Heritage &amp; Social Harmony</h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Makdiha (मकडीहा) is a peaceful village under <strong>Nekpura Panchayat</strong> in the Deori block of Giridih district, Jharkhand. With a total area of <strong>387.11 hectares</strong> and <strong>Bank of India (Makdiha Branch)</strong> serving the community, our village reflects unity and shared growth.
+        </p>
+
+        <div class="mt-6">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Our Communities</h3>
+          <div id="communitiesContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-building-columns text-emerald-600 text-lg mb-2"></i>
+            <p class="font-bold text-slate-900">Banking Facility</p>
+            <p class="text-slate-500">Bank of India, Makdiha</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-school text-emerald-600 text-lg mb-2"></i>
+            <p class="font-bold text-slate-900">Landmark School</p>
+            <p class="text-slate-500">Middle School Makdiha</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-80 relative">
+        <iframe class="w-full h-full border-0" loading="lazy" allowfullscreen
+          title="Makdiha Village - Bank of India Location"
+          src="https://maps.google.com/maps?q=24.450842,86.200491&t=k&z=17&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temples & Sacred Places -->
+  <section id="temples" class="bg-amber-50/60 py-20 border-y border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-amber-700 font-bold text-sm uppercase tracking-wider">Sacred Heritage</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Temples of Makdiha</h2>
+        <p class="text-slate-600 mt-2">Spiritual landmarks visited by devotees from Makdiha and nearby villages.</p>
+      </div>
+      <div id="templesContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Hamare Gaurav (Village Pride / Achievers) -->
+  <section id="pride" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Hamare Gaurav</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Village Pride &amp; Achievers</h2>
+      <p class="text-slate-600 mt-2">Celebrating people from Makdiha excelling in government services, defence, teaching, engineering, and board exams.</p>
+    </div>
+    <div id="prideContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+
+    <!-- Load More Achievers Button -->
+    <div class="text-center mt-10">
+      <button id="loadMorePrideBtn" class="hidden bg-white hover:bg-emerald-700 hover:text-white text-emerald-700 border-2 border-emerald-700 font-bold px-8 py-2.5 rounded-xl shadow-sm transition">
+        Load More
+      </button>
+    </div>
+  </section>
+
+  <!-- Education & Coaching -->
+  <section id="education" class="bg-emerald-50/50 py-20 border-y border-emerald-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Learning &amp; Growth</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Education &amp; Anganwadi</h2>
+        <p class="text-slate-600 mt-2">Schools, early childhood centres, and nearby higher education details.</p>
+      </div>
+      <div id="educationContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Connectivity, Facilities & Nearby Villages -->
+  <section id="connectivity" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Village Profile</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Connectivity &amp; Nearby Villages</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="space-y-4 reveal">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg text-slate-900 mb-3"><i class="fa-solid fa-bus text-emerald-600 mr-2"></i> Transport &amp; Connectivity</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex justify-between gap-2"><span>Public &amp; Private Bus Service:</span><strong class="text-emerald-700">Available in Village</strong></li>
+            <li class="flex justify-between gap-2"><span>Nearest Railway Station:</span><strong class="text-slate-900">Jamua (JAUA)</strong></li>
+            <li class="flex justify-between gap-2"><span>Nearest Airport:</span><strong class="text-slate-900">Deoghar Airport (~57.6 km)</strong></li>
+            <li class="flex justify-between gap-2"><span>Road Distance from Giridih:</span><strong class="text-slate-900">~47 km (~1.3 hrs)</strong></li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg text-slate-900 mb-3"><i class="fa-solid fa-hospital text-emerald-600 mr-2"></i> Health &amp; Education Facilities</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex justify-between gap-2"><span>Anganwadi Centre (ICDS) &amp; ASHA:</span><strong class="text-emerald-700">Available in Village</strong></li>
+            <li class="flex justify-between gap-2"><span>Health Sub-Centre (HSC):</span><strong class="text-slate-900">Within 2–5 km</strong></li>
+            <li class="flex justify-between gap-2"><span>PHC / CHC Hospital:</span><strong class="text-slate-900">Within 5–10 km</strong></li>
+            <li class="flex justify-between gap-2"><span>Banking Branch:</span><strong class="text-emerald-700">Bank of India, Makdiha</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden reveal">
+        <div class="bg-emerald-700 text-white px-6 py-4">
+          <h3 class="font-bold text-lg"><i class="fa-solid fa-route mr-2"></i> Nearby Villages (Straight-Line Distance)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 uppercase text-xs border-b border-slate-200">
+              <tr>
+                <th class="px-6 py-3">Village Name</th>
+                <th class="px-6 py-3">Approx. Distance</th>
+                <th class="px-6 py-3">Direction</th>
+              </tr>
+            </thead>
+            <tbody id="nearbyVillagesBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery (Album / Group Wise with Load More) -->
+  <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-200">
+    <div class="mb-10 reveal">
+      <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Memories, Festivals &amp; Culture</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Village Photo Albums</h2>
+    </div>
+
+    <div id="albumsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"></div>
+
+    <div class="text-center mt-10">
+      <button id="loadMoreAlbumsBtn" class="hidden bg-white hover:bg-emerald-700 hover:text-white text-emerald-700 border-2 border-emerald-700 font-bold px-8 py-2.5 rounded-xl shadow-sm transition">
+        Load More Albums
+      </button>
+    </div>
+  </section>
+
+  <!-- Panchayat Leadership (2027 Election Update Placeholder) -->
+  <section id="panchayat" class="bg-slate-100 py-20 border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-10">
+        <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Village Leadership</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Nekpura Panchayat Representatives</h2>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm p-8 sm:p-10 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mb-5">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
+        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+          Panchayat Election 2027
+        </span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Updated List Coming Soon
+        </h3>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Details of the newly elected Mukhiya, Panchayat Sachiv, and Ward Members for <strong>Makdiha (Nekpura Panchayat)</strong> will be published here after the upcoming 2027 Panchayat elections.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Services & Shops Directory -->
+  <section id="directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-10 reveal">
+      <div>
+        <span class="text-emerald-700 font-bold text-sm uppercase tracking-wider">Find Local Help &amp; Shops</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Essential Services &amp; Shops Directory</h2>
+      </div>
+      <input type="text" id="directorySearch" placeholder="Search bank, store, medical, csc..."
+        class="w-full md:w-80 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+    </div>
+    <div id="directoryContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+  </section>
+
+  <!-- Emergency Contacts -->
+  <section id="emergency" class="bg-emerald-950 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">24x7 Helpline</span>
+        <h2 class="text-3xl font-extrabold mt-2">Emergency Contacts</h2>
+        <p class="text-emerald-200 mt-2">Tap any card below to call directly from your phone.</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 reveal">
+        <a href="tel:112" class="bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 sm:p-6 transition">
+          <i class="fa-solid fa-shield-halved text-red-400 text-xl sm:text-2xl mb-2 sm:mb-3"></i>
+          <h3 class="font-bold text-sm sm:text-lg">Police Helpline</h3>
+          <p class="text-lg sm:text-2xl font-extrabold text-amber-400 mt-1 sm:mt-2">112 / 100</p>
+        </a>
+        <a href="tel:108" class="bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 sm:p-6 transition">
+          <i class="fa-solid fa-truck-medical text-emerald-400 text-xl sm:text-2xl mb-2 sm:mb-3"></i>
+          <h3 class="font-bold text-sm sm:text-lg">Ambulance</h3>
+          <p class="text-lg sm:text-2xl font-extrabold text-amber-400 mt-1 sm:mt-2">108</p>
+        </a>
+        <a href="tel:101" class="bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 sm:p-6 transition">
+          <i class="fa-solid fa-fire-extinguisher text-orange-400 text-xl sm:text-2xl mb-2 sm:mb-3"></i>
+          <h3 class="font-bold text-sm sm:text-lg">Fire Brigade</h3>
+          <p class="text-lg sm:text-2xl font-extrabold text-amber-400 mt-1 sm:mt-2">101</p>
+        </a>
+        <a href="tel:1912" class="bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 sm:p-6 transition">
+          <i class="fa-solid fa-bolt text-blue-400 text-xl sm:text-2xl mb-2 sm:mb-3"></i>
+          <h3 class="font-bold text-sm sm:text-lg">Electricity</h3>
+          <p class="text-lg sm:text-2xl font-extrabold text-amber-400 mt-1 sm:mt-2">1912</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section (Google Sheets + SweetAlert2 Ready) -->
+  <section id="feedback" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-700 text-white px-8 py-6">
+        <h2 class="text-2xl font-bold"><i class="fa-regular fa-comment-dots mr-2"></i> Website Feedback</h2>
+        <p class="text-emerald-100 text-sm mt-1">Share your thoughts, suggestions, or appreciation for the Makdiha Village Portal.</p>
+      </div>
+      <form id="feedbackForm" class="p-8 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name</label>
+            <input type="text" id="fName" name="name" required placeholder="Enter your name"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label for="fVillage" class="block text-sm font-semibold text-slate-700 mb-1.5">Village Name</label>
+            <input type="text" id="fVillage" name="village" required placeholder="Enter your village name"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div>
+          <label for="fPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number</label>
+          <input type="tel" id="fPhone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label for="fMessage" class="block text-sm font-semibold text-slate-700 mb-1.5">Message</label>
+          <textarea id="fMessage" name="message" rows="3" required placeholder="Write your feedback or suggestion..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+        <button type="submit" id="feedbackSubmitBtn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> Send Feedback
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Full-Screen Album Viewer Overlay -->
+  <div id="albumOverlay" class="hidden fixed inset-0 bg-slate-50 z-[90] overflow-y-auto">
+    <div class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <button id="closeAlbumOverlayBtn" class="bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-sm transition flex items-center">
+          <i class="fa-solid fa-arrow-left mr-2"></i> Back
+        </button>
+        <div class="text-right">
+          <h3 id="overlayAlbumTitle" class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Album Name</h3>
+          <p id="overlayAlbumCount" class="text-xs text-emerald-700 font-semibold">0 Photos</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="overlayPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Slider Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/90 z-[100] items-center justify-center p-4">
+    <button id="closeLightbox" class="absolute top-5 right-6 text-white/80 hover:text-amber-400 text-3xl z-10 transition" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <button id="prevPhotoBtn" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/25 text-white w-11 h-11 rounded-full flex items-center justify-center text-xl transition z-10" aria-label="Previous photo">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="max-w-4xl w-full text-center px-10 sm:px-14">
+      <img id="lightboxImg" src="" alt="Preview" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain select-none" />
+      <div class="mt-4 flex items-center justify-center gap-4 text-sm">
+        <span id="lightboxCounter" class="bg-white/15 text-amber-300 font-bold px-3 py-1 rounded-full">1 / 1</span>
+        <span id="lightboxMeta" class="text-slate-300 font-medium"></span>
+      </div>
+    </div>
+
+    <button id="nextPhotoBtn" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/25 text-white w-11 h-11 rounded-full flex items-center justify-center text-xl transition z-10" aria-label="Next photo">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Back to Top Floating Button -->
+  <button id="backToTopBtn" aria-label="Back to Top"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg flex items-center justify-center text-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b1322] text-slate-300 py-8 px-4 border-t border-slate-800/80">
+    <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-4 text-center">
+      <div class="inline-flex items-center gap-3.5 bg-slate-800/40 border border-slate-600/50 rounded-full pl-2 pr-6 py-2 shadow-lg">
+        <img src="Gallary/Profile1.png" alt="Subham Kumar Ray"
+             onerror="this.src='https://ui-avatars.com/api/?name=Subham+Kumar+Ray&background=10b981&color=fff&bold=true';"
+             class="w-12 h-12 rounded-full object-cover object-top border-2 border-emerald-400 shrink-0" />
+        <div class="text-left leading-tight">
+          <span class="block text-xs text-slate-400 font-medium">Designed &amp; Developed by</span>
+          <span class="block text-base sm:text-lg font-extrabold text-emerald-400 tracking-wide">Subham Kumar Ray</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-400">
+        &copy; 2026 Makdiha Village (मकडीहा), Nekpura Panchayat, Giridih - 815314. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="JS/data.js"></script>
+  <script src="JS/script.js"></script>
+</body>
+</html>
